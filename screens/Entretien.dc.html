@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entretien &amp; notifications — Sève</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+@keyframes wave{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.wave{animation:wave 6s linear infinite}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #F6F5F0; font-family: 'Manrope', sans-serif; color: #031E15">
+<div class="screen" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 120px; box-sizing: border-box">
+  <div style="position: relative; height: 470px; overflow: hidden; background: #031E15; color: #F6F5F0">
+    <img src="/_blob/9f7a5588939dcb0304041ce21148ff2b" alt="" style="position: absolute; inset: -40px; width: 470px; height: 560px; object-fit: cover; filter: blur(14px); opacity: .85">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,30,21,.35), rgba(3,30,21,.75))"></div>
+    <div style="position: absolute; top: 55px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center">
+      <a href="Accueil.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(3,30,21,.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a href="Profil.dc.html" aria-label="Préférences de notification" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(3,30,21,.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a>
+    </div>
+    <div style="position: absolute; left: 20px; right: 20px; top: 116px">
+      <h1 class="ft" style="margin: 0; font-size: 30px; line-height: 36px">Entretien</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #DCE8DD">{{summary}}</p>
+    </div>
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 22px; padding: 18px; border-radius: 24px; background: rgba(3,30,21,.45); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(220,232,221,.2); display: flex; gap: 18px; align-items: center">
+      <div style="width: 86px; height: 150px; border-radius: 22px; border: 1.5px solid rgba(220,232,221,.4); position: relative; overflow: hidden; flex: none" role="img" aria-label="Niveau du réservoir {{water}} %">
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{water}}%; background: {{waterColor}}; transition: height .7s cubic-bezier(.2,.7,.2,1)">
+          <svg class="wave" width="172" height="10" viewBox="0 0 172 10" style="position: absolute; top: -8px; left: 0" aria-hidden="true"><path d="M0 6 Q21.5 0 43 6 T86 6 T129 6 T172 6 V10 H0Z" fill="{{waterColor}}"/></svg>
+        </div>
+        <span style="position: absolute; left: 10px; top: 10px; font-size: 10px; font-weight: 700; color: #DCE8DD">2,4 L</span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; color: #DCE8DD">Niveau d'eau</span>
+        <span class="ft" style="font-size: 44px; line-height: 46px; color: {{waterText}}">{{water}}<span style="font-size: 20px">%</span></span>
+        <span style="font-size: 13px; color: #DCE8DD">{{waterNote}}</span>
+        <button type="button" onClick="{{fill}}" style="margin-top: 6px; height: 44px; border-radius: 22px; border: 0; background: #DCE8DD; color: #031E15; font: 600 14px 'Manrope', sans-serif">{{fillLabel}}</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 24px 20px 0; display: flex; flex-direction: column; gap: 26px">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="ft" style="margin: 0 0 4px; font-size: 19px">Actions à effectuer</h2>
+      <div style="display: flex; gap: 12px; padding: 14px; border-radius: 20px; background: {{w.bg}}; align-items: center; transition: background .3s">
+        <span style="width: 4px; align-self: stretch; border-radius: 2px; background: {{w.bar}}"></span>
+        <div style="flex: 1"><div style="font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{w.tagColor}}">{{w.tag}}</div><div style="font-size: 15px; font-weight: 700; margin-top: 2px">Remplir le réservoir</div><div style="font-size: 12.5px; color: #56695F">Tout le potager · autonomie ~2 jours</div></div>
+      </div>
+      <div style="display: flex; gap: 12px; padding: 14px; border-radius: 20px; background: {{p.bg}}; align-items: center; transition: background .3s">
+        <img src="/_blob/1299f8084b37b5c3fd18c6cac0019e3f" alt="" style="width: 52px; height: 52px; border-radius: 16px; object-fit: cover; object-position: center 70%">
+        <div style="flex: 1"><div style="font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{p.tagColor}}">{{p.tag}}</div><div style="font-size: 15px; font-weight: 700; margin-top: 2px">Tailler le persil plat</div><div style="font-size: 12.5px; color: #56695F">Capsule 04 · retirer 2–3 feuilles jaunies</div></div>
+        <button type="button" onClick="{{prune}}" aria-label="{{p.aria}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{p.btnBorder}}; background: {{p.btnBg}}; color: {{p.btnFg}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="ft" style="margin: 0 0 4px; font-size: 19px">Prêtes à récolter</h2><span style="font-size: 12px; color: #56695F; font-weight: 600">2 plantes</span></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="border-radius: 20px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; gap: 10px; align-items: center"><img src="/_blob/afaed893e5053b769a990c901eee425e" alt="" style="width: 44px; height: 44px; border-radius: 14px; object-fit: cover"><div><div class="ft" style="font-size: 14px">Coriandre</div><div style="font-size: 11.5px; color: #56695F">Capsule 02</div></div></div>
+          <a href="Recette.dc.html" style="height: 40px; border-radius: 20px; background: #005037; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Récolter &amp; cuisiner</a>
+        </div>
+        <div style="border-radius: 20px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; gap: 10px; align-items: center"><img src="/_blob/2dbba931672cce2748218ecfd75de310" alt="" style="width: 44px; height: 44px; border-radius: 14px; object-fit: cover"><div><div class="ft" style="font-size: 14px">Roquette</div><div style="font-size: 11.5px; color: #56695F">Capsule 05</div></div></div>
+          <a href="Cuisine.dc.html" style="height: 40px; border-radius: 20px; background: #005037; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Récolter &amp; cuisiner</a>
+        </div>
+      </div>
+      <div style="font-size: 12.5px; color: #56695F">Ensuite : Basilic Thaï dans ~3 jours · Ciboulette dans ~10 jours</div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="ft" style="margin: 0 0 4px; font-size: 19px">État technique</h2>
+      <div style="display: flex; gap: 12px; padding: 14px; border-radius: 20px; border: 1px solid #DCE2DA; align-items: center">
+        <span style="width: 40px; height: 40px; border-radius: 14px; background: #DCE8DD; color: #005037; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 700">Aucun problème détecté</div><div style="font-size: 12.5px; color: #56695F">Pompe, LED et capteurs · diagnostic il y a 3 h</div></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column">
+      <h2 class="ft" style="margin: 0 0 10px; font-size: 19px">Historique des alertes</h2>
+      <sc-for list="{{history}}" as="h" hint-placeholder-count="4">
+        <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E3E8E2; align-items: center">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: {{h.dot}}; flex: none"></span>
+          <div style="flex: 1"><div style="font-size: 14px; font-weight: 600">{{h.t}}</div><div style="font-size: 12px; color: #56695F">{{h.s}}</div></div>
+          <span style="font-size: 12px; color: #56695F; font-weight: 600">{{h.d}}</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+
+</div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0">
+    <dc-import name="TabBar" active="potager" theme="clair" hint-size="393px,110px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filled: false, pruned: false }; }
+  renderVals() {
+    const s = this.state;
+    const open = (s.filled ? 0 : 1) + (s.pruned ? 0 : 1);
+    return {
+      summary: open ? open + ' action' + (open > 1 ? 's' : '') + ' requise' + (open > 1 ? 's' : '') + ' · 2 récoltes prêtes' : 'Tout est en ordre · 2 récoltes prêtes',
+      water: s.filled ? 100 : 24,
+      waterColor: s.filled ? 'rgba(220,232,221,.55)' : 'rgba(216,87,0,.75)',
+      waterText: s.filled ? '#F6F5F0' : '#F28C4B',
+      waterNote: s.filled ? 'Plein · autonomie ~3 semaines' : 'Autonomie estimée : 2 jours',
+      fillLabel: s.filled ? '✓ Réservoir rempli' : 'J’ai rempli le réservoir',
+      fill: () => this.setState({ filled: !s.filled }),
+      w: s.filled ? { bg: '#FFFFFF', bar: '#DCE2DA', tag: 'Fait · à l’instant', tagColor: '#005037' } : { bg: '#FBEBDF', bar: '#D85700', tag: 'Prioritaire', tagColor: '#A84300' },
+      p: s.pruned
+        ? { bg: '#FFFFFF', tag: 'Fait · +20 XP', tagColor: '#005037', btnBg: '#005037', btnFg: '#FFFFFF', btnBorder: '#005037', aria: 'Annuler' }
+        : { bg: '#FFFFFF', tag: 'À prévoir cette semaine', tagColor: '#005037', btnBg: '#FFFFFF', btnFg: '#031E15', btnBorder: '#C9D3CB', aria: 'Marquer comme fait' },
+      prune: () => this.setState({ pruned: !s.pruned }),
+      history: [
+        { t: 'Coriandre prête à récolter', s: 'Capsule 02 · maturité estimée', d: 'Auj.', dot: '#005037' },
+        { t: 'Réservoir sous 30 %', s: 'Rappel envoyé à 9:00', d: 'Auj.', dot: '#D85700' },
+        { t: 'Feuilles jaunies détectées', s: 'Persil plat · analyse d’image', d: 'Hier', dot: '#D85700' },
+        { t: 'Connexion Wi-Fi rétablie', s: 'Coupure de 12 min · résolu', d: '17 nov.', dot: '#879A90' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
