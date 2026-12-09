@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ready-to-Story — Sève</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast{animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #F6F5F0; font-family: 'Manrope', sans-serif; color: #031E15">
+<div class="screen" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 48px; box-sizing: border-box">
+  <div style="padding: 55px 16px 0; display: flex; justify-content: space-between; align-items: center">
+    <a href="Timelapse.dc.html" aria-label="Retour au studio" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px -10px rgba(3,30,21,.3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="text-align: center"><div style="font-size: 10px; letter-spacing: .2em; font-weight: 700; color: #56695F">PARTAGE</div><div class="ft" style="font-size: 17px">Ready-to-Story</div></div>
+    <span style="width: 44px"></span>
+  </div>
+
+  <div style="margin: 16px 20px 0; height: 480px; border-radius: 26px; background: #E6E9E1; display: flex; align-items: center; justify-content: center; position: relative">
+    <div style="width: {{fw}}; height: {{fh}}; border-radius: 18px; overflow: hidden; position: relative; background: #031E15; box-shadow: 0 24px 50px -20px rgba(3,30,21,.55); transition: width .42s cubic-bezier(.2,.7,.2,1), height .42s cubic-bezier(.2,.7,.2,1)">
+      <img src="/_blob/32ac03bed752c978306eda7aff533651" alt="Time-lapse du basilic thaï" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,30,21,.35) 0%, rgba(3,30,21,0) 35%, rgba(3,30,21,0) 55%, rgba(3,30,21,.85) 100%)"></div>
+      <sc-if value="{{reels}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; right: 0; top: 40%; bottom: 14%; width: 44px; background: repeating-linear-gradient(45deg, rgba(246,245,240,.08) 0 6px, transparent 6px 12px); border-left: 1px dashed rgba(246,245,240,.35)"></div>
+      </sc-if>
+
+      <sc-if value="{{tele}}" hint-placeholder-val="{{ true }}">
+        <span style="position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; border-left: 1.5px solid #F6F5F0; border-top: 1.5px solid #F6F5F0"></span>
+        <span style="position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; border-right: 1.5px solid #F6F5F0; border-top: 1.5px solid #F6F5F0"></span>
+        <span style="position: absolute; left: 12px; bottom: 12px; width: 16px; height: 16px; border-left: 1.5px solid #F6F5F0; border-bottom: 1.5px solid #F6F5F0"></span>
+        <span style="position: absolute; right: 12px; bottom: 12px; width: 16px; height: 16px; border-right: 1.5px solid #F6F5F0; border-bottom: 1.5px solid #F6F5F0"></span>
+        <div style="position: absolute; left: 22px; top: 24px; right: 22px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .2em; font-weight: 700; color: #F6F5F0"><span>SÈVE · REC</span><span>{{dayTag}}</span></div>
+        <div style="position: absolute; left: 22px; right: 22px; bottom: 26px; color: #F6F5F0; display: flex; flex-direction: column; gap: 8px">
+          <sc-if value="{{showDay}}" hint-placeholder-val="{{ true }}"><div class="ft" style="font-size: 38px; line-height: 38px; letter-spacing: .02em">JOUR 18</div></sc-if>
+          <sc-if value="{{showPlant}}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; letter-spacing: .28em; font-weight: 700">BASILIC THAÏ</div></sc-if>
+          <div style="height: 1px; background: rgba(246,245,240,.4)"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; letter-spacing: .04em">
+            <sc-if value="{{showHyd}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between"><span>Hydratation</span><span>98 %</span></div></sc-if>
+            <sc-if value="{{showLight}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between"><span>Lumière</span><span>16 h / jour</span></div></sc-if>
+            <sc-if value="{{showHarvest}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between"><span>Récolte estimée</span><span>J+3</span></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{edito}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; color: #F6F5F0">
+          <sc-if value="{{showDay}}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; letter-spacing: .22em; font-weight: 700; color: #DCE8DD">JOUR 18</div></sc-if>
+          <sc-if value="{{showPlant}}" hint-placeholder-val="{{ true }}"><div class="ft" style="font-size: 34px; line-height: 36px; margin-top: 6px">Basilic Thaï</div></sc-if>
+          <div style="font-size: 12px; margin-top: 8px; color: #DCE8DD">{{editoLine}}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{mini}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; height: 36px; border-radius: 18px; background: rgba(3,30,21,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #F6F5F0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; letter-spacing: .1em">{{miniLine}}</div>
+      </sc-if>
+    </div>
+    <span style="position: absolute; right: 14px; top: 14px; font-size: 11px; font-weight: 700; color: #56695F">{{ratio}}</span>
+  </div>
+
+  <div style="margin: 20px 20px 0; display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <div style="font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #56695F; margin-bottom: 10px">TIME-LAPSE</div>
+      <div style="display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 18px; background: #FFFFFF">
+        <img src="/_blob/32ac03bed752c978306eda7aff533651" alt="" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover">
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 700">Basilic Thaï · J1 → J18</div><div style="font-size: 12px; color: #56695F">Module caméra · rendu Forêt · 12 s</div></div>
+        <a href="Timelapse.dc.html" style="font-size: 13px; font-weight: 700; color: #005037; height: 44px; display: flex; align-items: center; padding: 0 6px">Changer</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #56695F; margin-bottom: 10px">FORMAT</div>
+      <div style="display: flex; gap: 8px">
+        <sc-for list="{{formats}}" as="f" hint-placeholder-count="3">
+          <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.sel}}" style="flex: 1; height: 58px; border-radius: 16px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 13px 'Manrope', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span>{{f.label}}</span><span style="font-size: 11px; opacity: .75">{{f.ratio}}</span></button>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #56695F; margin-bottom: 10px">STYLE GRAPHIQUE</div>
+      <div style="display: flex; gap: 8px">
+        <sc-for list="{{styles}}" as="f" hint-placeholder-count="3">
+          <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.sel}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 13px 'Manrope', sans-serif">{{f.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; letter-spacing: .16em; font-weight: 700; color: #56695F; margin-bottom: 10px">DONNÉES SUPERPOSÉES</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{data}}" as="d" hint-placeholder-count="5">
+          <button type="button" onClick="{{d.pick}}" aria-pressed="{{d.sel}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font: 600 13px 'Manrope', sans-serif; display: flex; align-items: center; gap: 6px">{{d.mark}} {{d.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 4px">
+      <button type="button" onClick="{{exp}}" style="flex: 1; height: 54px; border-radius: 27px; border: 1px solid #031E15; background: transparent; color: #031E15; font: 600 15px 'Manrope', sans-serif">Exporter</button>
+      <button type="button" onClick="{{share}}" style="flex: 1; height: 54px; border-radius: 27px; border: 0; background: #031E15; color: #F6F5F0; font: 600 15px 'Manrope', sans-serif">Partager</button>
+    </div>
+  </div>
+
+</div>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status" style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 330px; padding: 14px 16px; border-radius: 18px; background: #031E15; color: #F6F5F0; display: flex; gap: 10px; align-items: center; box-shadow: 0 20px 40px -16px rgba(3,30,21,.6)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FE0B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <span style="font-size: 13px; font-weight: 600">{{toastText}}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { fmt: 0, sty: 0, on: { day: true, plant: true, hyd: true, light: false, harvest: true }, toast: '' }; }
+  flash(t) { clearTimeout(this.tt); this.setState({ toast: t }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const s = this.state, on = s.on;
+    const F = [['Story', '9:16', '264px', '470px'], ['Reels · TikTok', '9:16', '264px', '470px'], ['Publication', '1:1', '330px', '330px']];
+    const ST = ['Télémétrie', 'Éditorial', 'Minimal'];
+    const D = [['day', 'Jour'], ['plant', 'Plante'], ['hyd', 'Hydratation'], ['light', 'Lumière'], ['harvest', 'Récolte']];
+    const parts = []; if (on.hyd) parts.push('Hydratation 98 %'); if (on.light) parts.push('Lumière 16 h'); if (on.harvest) parts.push('Récolte estimée : J+3');
+    const mini = []; if (on.day) mini.push('J18'); if (on.plant) mini.push('BASILIC THAÏ'); if (on.hyd) mini.push('98 %'); if (on.harvest) mini.push('J+3');
+    const pill = (sel) => ({ bg: sel ? '#031E15' : '#FFFFFF', fg: sel ? '#F6F5F0' : '#031E15', border: sel ? '#031E15' : '#DCE2DA', sel: sel ? 'true' : 'false' });
+    return {
+      fw: F[s.fmt][2], fh: F[s.fmt][3], ratio: F[s.fmt][1] + (s.fmt === 1 ? ' · zone sûre' : ''), reels: s.fmt === 1,
+      tele: s.sty === 0, edito: s.sty === 1, mini: s.sty === 2,
+      showDay: on.day, showPlant: on.plant, showHyd: on.hyd, showLight: on.light, showHarvest: on.harvest,
+      dayTag: on.day ? 'J18 / 21' : '', editoLine: parts.join(' · '), miniLine: mini.join('  ·  '),
+      formats: F.map((f, k) => Object.assign(pill(k === s.fmt), { label: f[0], ratio: f[1], pick: () => this.setState({ fmt: k }) })),
+      styles: ST.map((label, k) => Object.assign(pill(k === s.sty), { label, pick: () => this.setState({ sty: k }) })),
+      data: D.map(([key, label]) => Object.assign(pill(on[key]), { label, mark: on[key] ? '✓' : '+', pick: () => this.setState({ on: Object.assign({}, on, { [key]: !on[key] }) }) })),
+      toast: !!s.toast, toastText: s.toast,
+      exp: () => this.flash('Vidéo ' + F[s.fmt][1] + ' enregistrée dans vos Photos (simulation)'),
+      share: () => this.flash('Feuille de partage ouverte (simulation)')
+    };
+  }
+}
+</script>
+</body>
+</html>
