@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ceviche de daurade — Recette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #F6F5F0; font-family: 'Manrope', sans-serif; color: #031E15">
+<div class="screen" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 24px; box-sizing: border-box">
+  <div style="position: relative; height: 430px; background: #1A2A22; overflow: hidden">
+    <img src="/_blob/c444d25b51c3816e99346d520dd6adf9" alt="Ceviche de daurade à la coriandre, vu du dessus" style="position: absolute; left: -40px; top: -10px; width: 470px; height: 470px; object-fit: cover">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,30,21,.45) 0%, rgba(3,30,21,0) 28%)"></div>
+    <div style="position: absolute; top: 55px; left: 16px; right: 16px; display: flex; justify-content: space-between">
+      <a href="Cuisine.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(3,30,21,.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #F6F5F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <button type="button" onClick="{{toggleSave}}" aria-pressed="{{savedAttr}}" aria-label="Enregistrer la recette" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{saveBg}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{saveFg}}; display: flex; align-items: center; justify-content: center; transition: background .24s"><svg class="{{savePop}}" width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg></button>
+    </div>
+  </div>
+
+  <div style="margin-top: -34px; position: relative; border-radius: 30px 30px 0 0; background: #F6F5F0; padding: 26px 20px 0; display: flex; flex-direction: column; gap: 24px">
+    <div>
+      <div style="display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 4px; border-radius: 15px; background: #DCE8DD; color: #005037; font-size: 12px; font-weight: 700"><img src="/_blob/afaed893e5053b769a990c901eee425e" alt="" style="width: 22px; height: 22px; border-radius: 11px; object-fit: cover">Coriandre de votre potager · prête</div>
+      <h1 class="ft" style="margin: 14px 0 0; font-size: 30px; line-height: 35px">Ceviche de daurade, coriandre &amp; citron vert</h1>
+      <p style="margin: 10px 0 0; font-size: 15px; line-height: 23px; color: #3A4D44">Un plat vif et lumineux où la coriandre, récoltée à la minute, apporte sa fraîcheur citronnée. Le lait de coco arrondit l'acidité.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 20px; background: #FFFFFF; padding: 14px 0">
+      <div style="text-align: center; border-right: 1px solid #ECEEE6"><div style="font-size: 11px; color: #56695F; font-weight: 600">Préparation</div><div class="ft" style="font-size: 18px; margin-top: 2px">20 min</div></div>
+      <div style="text-align: center; border-right: 1px solid #ECEEE6"><div style="font-size: 11px; color: #56695F; font-weight: 600">Difficulté</div><div class="ft" style="font-size: 18px; margin-top: 2px">Facile</div></div>
+      <div style="text-align: center"><div style="font-size: 11px; color: #56695F; font-weight: 600">Marinade</div><div class="ft" style="font-size: 18px; margin-top: 2px">8 min</div></div>
+    </div>
+
+    <section>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 class="ft" style="margin: 0; font-size: 21px">Ingrédients</h2>
+        <div style="display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px; border-radius: 22px; background: #FFFFFF; border: 1px solid #DCE2DA">
+          <button type="button" onClick="{{less}}" aria-label="Moins de portions" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: #F1F2EC; font-size: 18px; color: #031E15">−</button>
+          <span style="min-width: 64px; text-align: center; font-size: 13px; font-weight: 700" aria-live="polite">{{servings}} pers.</span>
+          <button type="button" onClick="{{more}}" aria-label="Plus de portions" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: #F1F2EC; font-size: 18px; color: #031E15">+</button>
+        </div>
+      </div>
+      <div style="margin-top: 12px; border-radius: 20px; background: #FFFFFF; padding: 4px 16px">
+        <sc-for list="{{ings}}" as="i" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F1F2EC">
+            <span style="width: 8px; height: 8px; border-radius: 4px; background: {{i.dot}}; flex: none"></span>
+            <div style="flex: 1"><div style="font-size: 14px; font-weight: 600">{{i.name}}</div><sc-if value="{{i.garden}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #005037; font-weight: 600; margin-top: 2px">Du potager · capsule 02 · environ un tiers de la plante</div></sc-if></div>
+            <span style="font-size: 14px; font-weight: 700; color: #3A4D44">{{i.qty}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="ft" style="margin: 0; font-size: 21px">Étapes</h2><span style="font-size: 12px; color: #56695F; font-weight: 600">{{doneCount}} / 5</span></div>
+      <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+          <button type="button" onClick="{{s.toggle}}" aria-pressed="{{s.done}}" style="text-align: left; display: flex; gap: 14px; padding: 14px; border-radius: 18px; border: {{s.border}}; background: {{s.bg}}; font-family: 'Manrope', sans-serif; color: #031E15; transition: background .24s">
+            <span class="ft" style="width: 30px; height: 30px; border-radius: 15px; background: {{s.numBg}}; color: {{s.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; flex: none">{{s.mark}}</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 700">{{s.title}}</span><span style="font-size: 13.5px; line-height: 20px; color: {{s.textColor}}">{{s.text}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 10px; padding-bottom: 40px">
+      <button type="button" onClick="{{toggleSave}}" style="flex: 1; height: 54px; border-radius: 27px; border: 1px solid #031E15; background: transparent; color: #031E15; font: 600 15px 'Manrope', sans-serif">{{saveLabel}}</button>
+      <a href="Communaute.dc.html" style="flex: 1; height: 54px; border-radius: 27px; background: #005037; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Partager mon plat</a>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { n: 2, saved: false, done: {} }; }
+  renderVals() {
+    const s = this.state, f = s.n / 2;
+    const fmt = (v) => { const r = Math.round(v * 10) / 10; return String(r).replace('.', ','); };
+    const half = (v) => { const r = Math.round(v * 2) / 2; return r === 0.5 ? '½' : (r % 1 ? Math.floor(r) + '½' : String(r)); };
+    const I = [
+      ['Filet de daurade très frais', () => Math.round(150 * s.n) + ' g'],
+      ['Citrons verts', () => half(1.5 * s.n)],
+      ['Coriandre fraîche', () => Math.round(7.5 * s.n) + ' g', true],
+      ['Oignon rouge', () => half(0.25 * s.n)],
+      ['Piment doux', () => half(0.5 * s.n)],
+      ['Lait de coco', () => fmt(2 * s.n) + ' c. à s.'],
+      ['Fleur de sel', () => 'au goût']
+    ];
+    const S = [
+      ['Préparer le poisson', 'Taillez la daurade en cubes de 1,5 cm et réservez au frais.'],
+      ['Tailler les aromates', 'Émincez finement l’oignon rouge et le piment doux.'],
+      ['Récolter la coriandre', 'Coupez un tiers des tiges extérieures au-dessus de la base : la plante repoussera.'],
+      ['Mariner', 'Mélangez jus de citron vert, lait de coco et sel ; versez sur le poisson, 8 minutes.'],
+      ['Dresser', 'Ajoutez oignon, piment et coriandre ciselée. Servez aussitôt, bien frais.']
+    ];
+    const doneCount = Object.keys(s.done).filter((k) => s.done[k]).length;
+    return {
+      servings: s.n,
+      less: () => this.setState({ n: Math.max(1, s.n - 1) }), more: () => this.setState({ n: Math.min(8, s.n + 1) }),
+      ings: I.map(([name, q, g]) => ({ name, qty: q(), garden: !!g, dot: g ? '#005037' : '#DCE2DA' })),
+      steps: S.map(([title, text], k) => {
+        const d = !!s.done[k];
+        return { title, text, mark: d ? '✓' : String(k + 1), done: d ? 'true' : 'false',
+          bg: d ? '#F1F2EC' : (k === 2 ? '#EEF3EA' : '#FFFFFF'), border: k === 2 && !d ? '1px solid #B9D3BE' : '1px solid transparent',
+          numBg: d ? '#005037' : (k === 2 ? '#005037' : '#031E15'), numFg: '#FFFFFF', textColor: d ? '#56695F' : '#3A4D44',
+          toggle: () => this.setState({ done: Object.assign({}, s.done, { [k]: !d }) }) };
+      }),
+      doneCount,
+      savedAttr: s.saved ? 'true' : 'false', saveBg: s.saved ? '#DCE8DD' : 'rgba(3,30,21,.45)', saveFg: s.saved ? '#005037' : '#F6F5F0', saveFill: s.saved ? 'currentColor' : 'none', savePop: s.saved ? 'pop' : '',
+      saveLabel: s.saved ? '✓ Enregistrée' : 'Enregistrer',
+      toggleSave: () => this.setState({ saved: !s.saved })
+    };
+  }
+}
+</script>
+</body>
+</html>

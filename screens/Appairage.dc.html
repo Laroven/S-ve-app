@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Appairage du potager — Verdure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+@keyframes pulse{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.pulse{animation:pulse 2.6s cubic-bezier(.2,.7,.2,1) infinite}
+.pulse2{animation:pulse 2.6s cubic-bezier(.2,.7,.2,1) 1.3s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="screen" style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #031E15; font-family: 'Manrope', sans-serif; color: #F6F5F0">
+  <div style="position: absolute; top: 55px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center">
+    <a href="Inscription.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(220,232,221,.1); color: #F6F5F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span style="font-size: 12px; font-weight: 600; color: #9FB0A6">Étape 3 sur 3</span>
+    <a href="Accueil.dc.html" style="font-size: 14px; font-weight: 600; color: #DCE8DD; height: 44px; display: flex; align-items: center; padding: 0 8px">Plus tard</a>
+  </div>
+
+  <div style="position: absolute; top: 104px; left: 0; right: 0; height: 290px; display: flex; align-items: center; justify-content: center">
+    <sc-if value="{{searching}}" hint-placeholder-val="{{ true }}">
+      <div class="pulse" style="position: absolute; width: 300px; height: 300px; border-radius: 150px; border: 1px solid rgba(220,232,221,.5)"></div>
+      <div class="pulse2" style="position: absolute; width: 300px; height: 300px; border-radius: 150px; border: 1px solid rgba(220,232,221,.5)"></div>
+    </sc-if>
+    <div style="width: 236px; height: 236px; border-radius: 118px; overflow: hidden; border: 1px solid rgba(220,232,221,.18); position: relative; background: radial-gradient(circle at 50% 30%, #2C5A47 0%, #0B2E22 70%)">
+      <img src="img:produit_seul" alt="Potager connecté Verdure" style="width: 100%; height: 100%; object-fit: contain; padding: 28px; box-sizing: border-box">
+    </div>
+  </div>
+
+  <div class="rise" style="position: absolute; left: 24px; right: 24px; top: 404px; display: flex; flex-direction: column; gap: 10px; text-align: center; align-items: center">
+    <div style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #DCE8DD">{{kicker}}</div>
+    <h1 class="ft" style="margin: 0; font-size: 28px; line-height: 34px">{{title}}</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 23px; color: #C9D6CC; max-width: 310px">{{text}}</p>
+  </div>
+
+  <ol style="position: absolute; left: 24px; right: 24px; top: 622px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+      <li style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: {{s.fg}}">
+        <span style="width: 26px; height: 26px; border-radius: 13px; border: 1px solid {{s.ring}}; background: {{s.bg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: {{s.num}}">{{s.mark}}</span>{{s.label}}
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 34px; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <a href="Accueil.dc.html" style="height: 56px; border-radius: 28px; background: #DCE8DD; color: #031E15; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Découvrir mon potager</a>
+    </sc-if>
+    <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{next}}" style="height: 56px; border-radius: 28px; border: 0; background: #DCE8DD; color: #031E15; font: 600 16px 'Manrope', sans-serif">{{cta}}</button>
+    </sc-if>
+    <p style="margin: 0; text-align: center; font-size: 11px; color: #879A90">Démonstration : l'appairage est simulé dans ce prototype.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { phase: 0 }; }
+  renderVals() {
+    const ph = this.state.phase;
+    const copy = [
+      { kicker: 'Appairage', title: 'Recherche de votre potager', text: 'Gardez votre téléphone à proximité. Le voyant du potager clignote doucement pendant la recherche.', cta: 'Potager détecté — continuer' },
+      { kicker: 'Potager trouvé', title: 'Verdure Atelier 6', text: 'Choisissez le réseau Wi-Fi de la maison pour que vos données restent à jour, même à distance.', cta: 'Connecter au Wi-Fi « Maison »' },
+      { kicker: 'Connexion établie', title: 'Bienvenue, Potager Cuisine', text: 'Six emplacements prêts. Insérez vos capsules : nous reconnaîtrons chaque variété.', cta: '' }
+    ][ph];
+    const labels = ['Branchez le potager et maintenez le bouton 3 s', 'Sélectionnez votre réseau Wi-Fi', 'Nommez votre potager'];
+    const steps = labels.map((label, k) => {
+      const done = k < ph || ph === 2;
+      const cur = k === ph && ph !== 2;
+      return { label, mark: done ? '✓' : String(k + 1), bg: done ? '#DCE8DD' : 'transparent', num: done ? '#031E15' : (cur ? '#F6F5F0' : '#879A90'), ring: done || cur ? '#DCE8DD' : 'rgba(220,232,221,.25)', fg: done || cur ? '#F6F5F0' : '#879A90' };
+    });
+    return Object.assign({}, copy, { steps, searching: ph === 0, done: ph === 2, notDone: ph !== 2, next: () => this.setState({ phase: Math.min(2, ph + 1) }) });
+  }
+}
+</script>
+</body>
+</html>

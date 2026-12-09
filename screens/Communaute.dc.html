@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Communauté — Verdure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #F6F5F0; font-family: 'Manrope', sans-serif; color: #031E15">
+<div class="screen" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 120px; box-sizing: border-box">
+  <div style="padding: 59px 20px 0; display: flex; justify-content: space-between; align-items: flex-end">
+    <div>
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #56695F">Le cercle des cultivateurs</div>
+      <h1 class="ft" style="margin: 6px 0 0; font-size: 30px; line-height: 36px">Communauté</h1>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" aria-label="Rechercher" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DCE2DA; background: #FFFFFF; color: #031E15; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button type="button" aria-label="Créer une publication" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #031E15; color: #F6F5F0; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </div>
+
+  <div style="padding: 18px 20px 0; display: flex; gap: 14px; overflow-x: auto">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none"><span style="width: 58px; height: 58px; border-radius: 29px; border: 1.5px dashed #879A90; display: flex; align-items: center; justify-content: center; color: #005037"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size: 11px; font-weight: 600">Publier</span></div>
+    <sc-for list="{{members}}" as="m" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none"><span style="width: 58px; height: 58px; border-radius: 29px; padding: 2px; box-sizing: border-box; border: 2px solid {{m.ring}}; display: block"><img src="{{m.img}}" alt="" style="width: 50px; height: 50px; border-radius: 25px; object-fit: cover; display: block"></span><span style="font-size: 11px; font-weight: 600">{{m.name}}</span></div>
+    </sc-for>
+  </div>
+
+  <div style="padding: 16px 20px 0; display: flex; gap: 8px; overflow-x: auto" role="tablist" aria-label="Filtrer le fil">
+    <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+      <button type="button" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}" style="height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 13px 'Manrope', sans-serif; white-space: nowrap; flex: none">{{f.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 22px">
+    <sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+      <article style="display: flex; flex-direction: column; gap: 12px">
+        <header style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 19px; background: {{p.avBg}}; color: {{p.avFg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">{{p.initial}}</span>
+          <div style="flex: 1"><div style="font-size: 14px; font-weight: 700">{{p.author}}</div><div style="font-size: 12px; color: #56695F">{{p.meta}}</div></div>
+          <span style="height: 26px; padding: 0 10px; border-radius: 13px; background: #DCE8DD; color: #005037; font-size: 11px; font-weight: 700; display: flex; align-items: center">{{p.kind}}</span>
+        </header>
+        <div style="position: relative; height: {{p.h}}; border-radius: 24px; overflow: hidden; background: #031E15">
+          <img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block">
+          <sc-if value="{{p.video}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 30px; background: rgba(3,30,21,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(246,245,240,.4); display: flex; align-items: center; justify-content: center; color: #F6F5F0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span style="position: absolute; left: 14px; bottom: 14px; font-size: 10px; letter-spacing: .2em; font-weight: 700; color: #F6F5F0">JOUR 1 → 21 · 0:14</span>
+          </sc-if>
+        </div>
+        <div>
+          <div class="ft" style="font-size: 19px; line-height: 24px">{{p.title}}</div>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 21px; color: #3A4D44">{{p.text}}</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 4px; margin-left: -10px">
+          <button type="button" onClick="{{p.like}}" aria-pressed="{{p.liked}}" aria-label="J'aime" style="height: 44px; padding: 0 10px; border: 0; background: none; display: flex; align-items: center; gap: 6px; color: {{p.likeColor}}; font: 600 13px 'Manrope', sans-serif"><svg class="{{p.popClass}}" width="20" height="20" viewBox="0 0 24 24" fill="{{p.heartFill}}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{p.likes}}</button>
+          <button type="button" aria-label="Commenter" style="height: 44px; padding: 0 10px; border: 0; background: none; display: flex; align-items: center; gap: 6px; color: #031E15; font: 600 13px 'Manrope', sans-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>{{p.comments}}</button>
+          <span style="flex: 1"></span>
+          <button type="button" onClick="{{p.save}}" aria-pressed="{{p.saved}}" aria-label="Enregistrer" style="width: 44px; height: 44px; border: 0; background: none; color: #031E15; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.saveFill}}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg></button>
+        </div>
+      </article>
+    </sc-for>
+
+    <article style="border-radius: 24px; background: #031E15; color: #F6F5F0; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; letter-spacing: .18em; font-weight: 700; color: #DCE8DD">CONSEIL DE LA SEMAINE</span><span style="font-size: 12px; color: #9FB0A6">par Hugo M. · Canopée</span></div>
+      <div class="ft" style="font-size: 21px; line-height: 27px">Une coriandre qui ne monte pas en graines</div>
+      <p style="margin: 0; font-size: 14px; line-height: 21px; color: #C9D6CC">Récoltez un tiers des tiges extérieures tous les 4 à 5 jours : la plante reste en feuilles bien plus longtemps.</p>
+      <div style="font-size: 12px; color: #9FB0A6">412 j'aime · 38 réponses</div>
+    </article>
+  </div>
+
+</div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0">
+    <dc-import name="TabBar" active="communaute" theme="clair" hint-size="393px,110px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 0, liked: {}, saved: {} }; }
+  renderVals() {
+    const s = this.state;
+    const P = [
+      { id: 'a', kind: 'Plat', author: 'Inès Laurent', initial: 'I', meta: 'Cercle Canopée · il y a 2 h', img: '/_blob/ceb3bf736ff7001967040909c9ce1c03', alt: 'Burrata, pêches et basilic thaï', h: '330px', title: 'Burrata, pêches rôties & basilic thaï', text: 'Premier vrai bouquet de mon basilic thaï : quelques feuilles, une huile d’olive verte, et c’est tout.', likes: 284, comments: 31, avBg: '#005037', avFg: '#FFFFFF', tag: 2 },
+      { id: 'b', kind: 'Time-lapse', author: 'Théo Martin', initial: 'T', meta: 'Cercle Floraison · hier', img: '/_blob/2dbba931672cce2748218ecfd75de310', alt: 'Time-lapse de roquette', h: '300px', title: 'Ma roquette, 21 jours en 14 secondes', text: 'Capturé avec le module caméra, rendu Forêt. La poussée entre J9 et J14 est impressionnante.', likes: 196, comments: 12, avBg: '#DCE8DD', avFg: '#031E15', video: true, tag: 3 },
+      { id: 'c', kind: 'Récolte', author: 'Louise Bernard', initial: 'L', meta: 'Cercle Pousse · 19 nov.', img: '/_blob/5f59a6c31eae0f14e8dbdba4845d6f4b', alt: 'Coriandre prête à récolter', h: '260px', title: 'Première coriandre, enfin !', text: 'Après deux essais en pot sur le balcon, la voici dense et parfumée.', likes: 97, comments: 8, avBg: '#031E15', avFg: '#F6F5F0', tag: 1 }
+    ];
+    const F = ['Pour vous', 'Récoltes', 'Plats', 'Time-lapses', 'Conseils'];
+    const list = s.filter === 0 || s.filter === 4 ? P : P.filter((p) => p.tag === s.filter);
+    return {
+      members: [
+        { name: 'Inès', img: '/_blob/ceb3bf736ff7001967040909c9ce1c03', ring: '#005037' },
+        { name: 'Théo', img: '/_blob/2dbba931672cce2748218ecfd75de310', ring: '#005037' },
+        { name: 'Louise', img: '/_blob/afaed893e5053b769a990c901eee425e', ring: '#005037' },
+        { name: 'Hugo', img: '/_blob/b272db763b04fd83bf5f8d2b6e8875bc', ring: '#DCE2DA' },
+        { name: 'Sacha', img: '/_blob/b7ece02ee371c05086ef81f1b5cdcd95', ring: '#DCE2DA' }
+      ],
+      filters: F.map((label, k) => ({ label, sel: k === s.filter ? 'true' : 'false', bg: k === s.filter ? '#031E15' : '#FFFFFF', fg: k === s.filter ? '#F6F5F0' : '#031E15', border: k === s.filter ? '#031E15' : '#DCE2DA', pick: () => this.setState({ filter: k }) })),
+      posts: list.map((p) => {
+        const L = !!s.liked[p.id], S = !!s.saved[p.id];
+        return Object.assign({}, p, {
+          video: !!p.video, liked: L ? 'true' : 'false', saved: S ? 'true' : 'false',
+          likes: p.likes + (L ? 1 : 0), likeColor: L ? '#005037' : '#031E15', heartFill: L ? '#005037' : 'none', popClass: L ? 'pop' : '',
+          saveFill: S ? '#031E15' : 'none',
+          like: () => this.setState({ liked: Object.assign({}, s.liked, { [p.id]: !L }) }),
+          save: () => this.setState({ saved: Object.assign({}, s.saved, { [p.id]: !S }) })
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

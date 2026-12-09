@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion — Verdure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen{animation:enter .48s cubic-bezier(.2,.7,.2,1) both}
+.screen::-webkit-scrollbar{display:none}
+a,button{transition:transform .16s cubic-bezier(.2,.7,.2,1),opacity .16s}
+a:active,button:active{transform:scale(.97)}
+.ft{font-family:'Futura','Futura PT','Jost',sans-serif;font-weight:700}
+input:focus{outline:none;border-color:#005037!important;box-shadow:0 0 0 4px rgba(0,80,55,.12)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="screen" style="width: 393px; height: 852px; position: relative; overflow: hidden; background: #FFFFFF; font-family: 'Manrope', sans-serif; color: #031E15">
+  <div style="height: 300px; position: relative; overflow: hidden; border-radius: 0 0 36px 36px; background: #031E15">
+    <img src="/_blob/f30e2f1246c8b431af6bee3689edd118" alt="" style="width: 100%; height: 100%; object-fit: cover">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,30,21,.35) 0%, rgba(3,30,21,0) 40%, rgba(3,30,21,.6) 100%)"></div>
+    <a href="Bienvenue.dc.html" aria-label="Retour" style="position: absolute; top: 55px; left: 16px; width: 44px; height: 44px; border-radius: 22px; background: rgba(3,30,21,.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #F6F5F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <img src="img:logo_blanc" alt="Verdure" style="position: absolute; left: 24px; bottom: 24px; height: 40px; width: auto">
+  </div>
+
+  <form class="rise" style="padding: 30px 24px 0; display: flex; flex-direction: column; gap: 16px">
+    <div>
+      <h1 class="ft" style="margin: 0; font-size: 30px; line-height: 36px">Bon retour parmi nous</h1>
+      <p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: #56695F">Retrouvez votre potager et vos récoltes.</p>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Adresse e-mail
+      <input type="email" autocomplete="email" value="camille.durand@exemple.fr" style="height: 54px; border-radius: 16px; border: 1px solid #C9D3CB; padding: 0 16px; font: 500 15px 'Manrope', sans-serif; color: #031E15; background: #FFFFFF">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mot de passe
+      <span style="position: relative; display: block">
+        <input type="{{pwType}}" autocomplete="current-password" value="sauge2026" style="width: 100%; box-sizing: border-box; height: 54px; border-radius: 16px; border: 1px solid #C9D3CB; padding: 0 56px 0 16px; font: 500 15px 'Manrope', sans-serif; color: #031E15; background: #FFFFFF">
+        <button type="button" onClick="{{toggle}}" aria-label="{{pwLabel}}" style="position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; border: 0; background: none; color: #56695F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </span>
+    </label>
+    <div style="display: flex; justify-content: flex-end; margin-top: -4px"><a href="#" style="font-size: 13px; font-weight: 600; color: #005037; height: 32px; display: flex; align-items: center">Mot de passe oublié ?</a></div>
+    <a href="Accueil.dc.html" style="height: 56px; border-radius: 28px; background: #031E15; color: #F6F5F0; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Se connecter</a>
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #56695F"><span style="flex: 1; height: 1px; background: #E3E8E2"></span>ou<span style="flex: 1; height: 1px; background: #E3E8E2"></span></div>
+    <div style="display: flex; gap: 10px">
+      <button type="button" style="flex: 1; height: 50px; border-radius: 25px; border: 1px solid #C9D3CB; background: #FFFFFF; font: 600 14px 'Manrope', sans-serif; color: #031E15">Avec Apple</button>
+      <button type="button" style="flex: 1; height: 50px; border-radius: 25px; border: 1px solid #C9D3CB; background: #FFFFFF; font: 600 14px 'Manrope', sans-serif; color: #031E15">Avec Google</button>
+    </div>
+  </form>
+  <p style="position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; text-align: center; font-size: 14px; color: #56695F">Pas encore de compte ? <a href="Inscription.dc.html" style="color: #005037; font-weight: 700">Créer un compte</a></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { show: false }; }
+  renderVals() {
+    const s = this.state.show;
+    return { pwType: s ? 'text' : 'password', pwLabel: s ? 'Masquer le mot de passe' : 'Afficher le mot de passe', toggle: () => this.setState({ show: !s }) };
+  }
+}
+</script>
+</body>
+</html>

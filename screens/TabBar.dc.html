@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Navigation inférieure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 393px; height: 110px; box-sizing: border-box; padding: 0 16px 34px; display: flex; align-items: flex-end; font-family: 'Manrope', sans-serif">
+  <nav aria-label="Navigation principale" style="flex: 1; height: 68px; border-radius: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: {{bar}}; border: 1px solid {{border}}; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: 0 18px 40px -18px rgba(3,30,21,.45)">
+    <a href="Accueil.dc.html" aria-label="Accueil" style="min-width: 62px; height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; background: {{i0.bg}}; color: {{i0.fg}}; transition: background .24s, color .24s, transform .16s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .02em">Accueil</span>
+    </a>
+    <a href="Potager.dc.html" aria-label="Mon Potager" style="min-width: 62px; height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; background: {{i1.bg}}; color: {{i1.fg}}; transition: background .24s, color .24s, transform .16s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7.5 8.5 4.5 3.5 4.5c0 5 3.5 7.5 8.5 7.5zM12 14.5c0-4 3-7 8.5-7 0 4.5-3.5 7-8.5 7z"/></svg>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .02em">Potager</span>
+    </a>
+    <a href="Cuisine.dc.html" aria-label="Cuisine" style="min-width: 62px; height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; background: {{i2.bg}}; color: {{i2.fg}}; transition: background .24s, color .24s, transform .16s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2.5 0-4 2.5-4 6v4.5h4"/></svg>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .02em">Cuisine</span>
+    </a>
+    <a href="Communaute.dc.html" aria-label="Communauté" style="min-width: 62px; height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; background: {{i3.bg}}; color: {{i3.fg}}; transition: background .24s, color .24s, transform .16s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.8-3.4 3.3-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .02em">Communauté</span>
+    </a>
+    <a href="Boutique.dc.html" aria-label="Boutique" style="min-width: 62px; height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; background: {{i4.bg}}; color: {{i4.fg}}; transition: background .24s, color .24s, transform .16s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a.9.9 0 0 1-.9.8H7.1a.9.9 0 0 1-.9-.8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .02em">Boutique</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["accueil","potager","cuisine","communaute","boutique"],"default":"accueil"},"theme":{"editor":"enum","options":["sombre","clair"],"default":"sombre"},"$preview":{"width":393,"height":110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const keys = ['accueil', 'potager', 'cuisine', 'communaute', 'boutique'];
+    const active = this.props.active ?? 'accueil';
+    const dark = (this.props.theme ?? 'sombre') !== 'clair';
+    const on = dark ? { bg: 'rgba(220,232,221,.16)', fg: '#F6F5F0' } : { bg: '#031E15', fg: '#F6F5F0' };
+    const off = dark ? { bg: 'transparent', fg: '#9FB0A6' } : { bg: 'transparent', fg: '#56695F' };
+    const v = {
+      bar: dark ? 'rgba(3,30,21,.78)' : 'rgba(255,255,255,.86)',
+      border: dark ? 'rgba(220,232,221,.12)' : 'rgba(3,30,21,.08)'
+    };
+    keys.forEach((k, i) => { v['i' + i] = k === active ? on : off; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
