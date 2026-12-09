@@ -21,6 +21,8 @@ window.SEVE_IMAGES = {
   feuillage: 'assets/photo-feuillage.jpg',
   feuillage_shiso: 'assets/photo-feuillage-shiso.jpg',
   potager: 'assets/photo-potager.jpg',
+  produit: 'assets/produit-plantes.webp',
+  produit_seul: 'assets/produit-seul.webp',
   plat_burrata: 'assets/photo-plat-burrata.jpg',
   plat_ceviche: 'assets/photo-plat-ceviche.jpg',
   plat_linguine: 'assets/photo-plat-linguine.jpg',

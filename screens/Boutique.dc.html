@@ -109,7 +109,7 @@ class Component extends DCLogic {
       ['Variétés originales', '/_blob/b96bf02ffb66f5997306f18033763256'],
       ['Collections rares', '/_blob/b272db763b04fd83bf5f8d2b6e8875bc'],
       ['Éditions limitées', '/_blob/c5a49c8ba701579568123e71b4777a80'],
-      ['Accessoires', '/_blob/1cc11145ebde3c51ea167881e0534e76']
+      ['Accessoires', 'img:produit']
     ];
     const P = [
       { name: 'Basilic Thaï', c: 1, price: '9,90 €', stock: 'En stock · 3 capsules', img: '/_blob/32ac03bed752c978306eda7aff533651' },
@@ -135,7 +135,7 @@ class Component extends DCLogic {
         border: p.c >= 3 ? 'rgba(216,87,0,.45)' : 'rgba(220,232,221,.1)',
         stockColor: p.locked ? '#F28C4B' : (p.low ? '#F28C4B' : '#9FB0A6'),
         btnBg: p.locked ? 'rgba(220,232,221,.25)' : '#DCE8DD'
-      })) : [{ name: 'Dôme de germination', price: '12,00 €', img: '/_blob/1cc11145ebde3c51ea167881e0534e76', stock: 'En stock', hasTag: false, tag: '', tagColor: '#DCE8DD', locked: false, filter: 'none', border: 'rgba(220,232,221,.1)', stockColor: '#9FB0A6', btnBg: '#DCE8DD' }]
+      })) : [{ name: 'Potager Atelier 6', price: 'Déjà équipé', img: 'img:produit', stock: 'Votre potager · connecté', hasTag: false, tag: '', tagColor: '#DCE8DD', locked: false, filter: 'none', border: 'rgba(220,232,221,.1)', stockColor: '#9FB0A6', btnBg: '#DCE8DD' }]
     };
   }
 }
